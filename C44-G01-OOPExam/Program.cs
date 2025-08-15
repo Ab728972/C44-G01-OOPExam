@@ -71,5 +71,59 @@
             }
         }
         #endregion
+        #region Exam Classes
+        public abstract class Exam
+        {
+            public int Time { get; set; }
+            public int NumOfQuestions { get; set; }
+            public Question[] Questions { get; set; }
+
+            public Exam(int time, int numOfQuestions)
+            {
+                Time = time;
+                NumOfQuestions = numOfQuestions;
+            }
+
+            public abstract void ShowExam();
+        }
+
+        public class FinalExam : Exam
+        {
+            public FinalExam(int time, int numOfQuestions, Question[] questions)
+                : base(time, numOfQuestions)
+            {
+                Questions = questions;
+            }
+
+            public override void ShowExam()
+            {
+                Console.WriteLine("Final Exam Results:");
+                foreach (var question in Questions)
+                {
+                    question.DisplayQuestion();
+                    Console.WriteLine($"Mark: {question.Mark}\n");
+                }
+            }
+        }
+
+        public class PracticalExam : Exam
+        {
+            public PracticalExam(int time, int numOfQuestions, Question[] questions)
+                : base(time, numOfQuestions)
+            {
+                Questions = questions;
+            }
+
+            public override void ShowExam()
+            {
+                Console.WriteLine("Practical Exam Answers:");
+                foreach (var question in Questions)
+                {
+                    question.DisplayQuestion();
+                    Console.WriteLine($"Correct Answer: {question.RightAnswer}\n");
+                }
+            }
+        }
+        #endregion
     }
 }
