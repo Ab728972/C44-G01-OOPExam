@@ -125,5 +125,27 @@
             }
         }
         #endregion
+        #region Subject Class
+        public class Subject
+        {
+            public int SubjectId { get; set; }
+            public string Name { get; set; }
+            public Exam Exam { get; set; }
+
+            public Subject(int id, string name)
+            {
+                SubjectId = id;
+                Name = name;
+            }
+
+            public void CreateExam(string examType, int time, Question[] questions)
+            {
+                if (examType == "Final")
+                    Exam = new FinalExam(time, questions.Length, questions);
+                else
+                    Exam = new PracticalExam(time, questions.Length, questions);
+            }
+        }
+        #endregion
     }
 }
