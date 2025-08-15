@@ -4,7 +4,36 @@
     {
         static void Main(string[] args)
         {
-            
+            #region test
+            {
+                
+                Answer[] tfAnswers = {
+                new Answer(1, "True"),
+                new Answer(2, "False")
+            };
+
+                Answer[] mcqAnswers = {
+                new Answer(1, "Option A"),
+                new Answer(2, "Option B"),
+                new Answer(3, "Option C"),
+                new Answer(4, "Option D")
+            };
+
+               
+                Question[] questions = {
+                new TrueFalseQuestion("Q1", "C# is object-oriented?", 5, tfAnswers, tfAnswers[0]),
+                new MCQQuestion("Q2", "What is 2+2?", 10, mcqAnswers, mcqAnswers[1])
+            };
+
+                
+                Subject math = new Subject(101, "Mathematics");
+                math.CreateExam("Final", 60, questions);
+
+                
+                Console.WriteLine($"Subject: {math.Name}");
+                math.Exam.ShowExam();
+            }
+            #endregion
         }
         #region Answer Class
         public class Answer
@@ -147,5 +176,6 @@
             }
         }
         #endregion
+
     }
 }
